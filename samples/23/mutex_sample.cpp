@@ -3,22 +3,27 @@
 #include <mutex>
 #include <vector>
 #include <algorithm>
+#include <iterator>
 
 using vector = std::vector<int>;
 
 std::mutex locker;
 
 void populate_vector(vector& v, size_t size) {
-    //std::lock_guard<std::mutex> lg(locker);
-    std::this_thread::sleep_for(std::chrono::microseconds(10));
+    std::lock_guard<std::mutex> lg(locker);
+    std::this_thread::sleep_for(std::chrono::seconds(1));
     while(size > 0) {
         v.push_back(size);
         --size;
     }
+    std::copy(v.begin(), v.end(), std::ostream_iterator<int>(std::cout, " "));
+    std::cout << std::endl;
 }
 
 void find_value(const vector& v, size_t value) {
-    //std::lock_guard<std::mutex> lg(locker);
+    std::this_thread::sleep_for(std::chrono::milliseconds(10));
+    std::lock_guard<std::mutex> lg(locker);
+
     auto it = std::find(v.begin(), v.end(), value);
     it == v.end()
         ? std::cout << "not found!" << std::endl

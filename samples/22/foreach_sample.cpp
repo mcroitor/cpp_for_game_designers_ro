@@ -10,6 +10,29 @@ void for_each(InputIter begin, InputIter end, Func function){
     }
 }
 
+template <class IIter, class T>
+IIter find(IIter first, IIter last, const T& val){
+    while(first != last){
+        if (*first == val) {
+            return first;
+        }
+        ++first;
+    }
+    return last;
+}
+
+template <class IIter, class UPred>
+IIter find_if(IIter first, IIter last, const UPred& pred){
+    while(first != last){
+        if (pred(*first) == true) {
+            return first;
+        }
+        ++first;
+    }
+    return last;
+}
+
+
 void print(int i);
 
 int main() {
@@ -17,6 +40,12 @@ int main() {
 
     for_each(data.begin(), data.end(), print);
 
+    auto p = find(data.begin(), data.end(), 4);
+    if (p != data.end()) {
+        print (*p);
+    } else {
+        std::cout << "element not found" << std::endl;
+    }
     return 0;
 }
 

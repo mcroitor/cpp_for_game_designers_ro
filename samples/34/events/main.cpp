@@ -27,7 +27,7 @@ struct Event
     };
     Type type;
     Cat *cat;
-};
+}; // Event::Type::SYSTEM_EXIT
 
 std::ostream &operator<<(std::ostream &out, const Event &evt)
 {
@@ -104,7 +104,7 @@ public:
     {
         int tmp = gen() % 100 + 1;
 
-        if (tmp > 70 - is_hungry * 10)
+        if (tmp > 80 - is_hungry * 10)
         {
             ++is_hungry;
         }
@@ -145,6 +145,7 @@ std::deque <std::shared_ptr<Cat>> cats;
 struct abstract_handler
 {
     virtual void operator()(const Event &event) = 0;
+    virtual ~abstract_handler() = default;
 };
 
 struct SYSTEM_EXIT_handler : abstract_handler
@@ -208,6 +209,8 @@ std::map<Event::Type, abstract_handler *> handler_map = {
     {Event::Type::PLAYER_FEED, new PLAYER_FEED_handler()},
 };
 
+// handler_map[Event::Type::SYSTEM_EXIT] -> SYSTEM_EXIT_handler
+
 Event get_event()
 {
     if (eventQueue.IsEmpty())
@@ -226,7 +229,8 @@ void event_loop()
         std::this_thread::sleep_for(std::chrono::milliseconds(100));
         if (handler_map.find(evt.type) != handler_map.end())
         {
-            (*handler_map.at(evt.type))(evt);
+            abstract_handler &handler = *handler_map[evt.type];
+            handler(evt);
         }
     }
 }

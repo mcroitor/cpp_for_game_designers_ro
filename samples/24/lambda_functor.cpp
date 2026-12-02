@@ -10,7 +10,9 @@ int main() {
     _sum sum;
 
     auto sum2 = [](int a, int b) { return a + b; };
-    auto divide = [](int a, int b) -> float { return (float)a / b; };
+    auto divide = [](int a, int b) -> float {
+        return (float)a / b;
+    };
 
     // [capture zone](params) -> return type { calculus }
 

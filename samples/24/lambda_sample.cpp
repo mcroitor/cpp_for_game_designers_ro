@@ -16,8 +16,9 @@ int main()
     std::for_each(
         array,
         array + 5,
-        [value](auto element)
+        [&value](auto element)
         {
+            ++value;
             std::cout << element + value << std::endl;
         });
 

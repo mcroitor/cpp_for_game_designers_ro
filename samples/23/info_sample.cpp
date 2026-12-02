@@ -13,6 +13,7 @@ int main() {
 
     std::thread thread(info, "child");
     info("parent");
+    std::cout << "parent process id: " << std::this_thread::get_id() << std::endl;
     std::cout << " child process id: " << thread.get_id() << std::endl;
     thread.join();
 
