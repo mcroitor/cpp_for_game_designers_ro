@@ -18,5 +18,6 @@ void hello() {
 
 int main() {
     std::jthread t(hello);
+    hello();
     return 0;
 }

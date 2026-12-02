@@ -7,6 +7,7 @@ using vector = std::vector<int>;
 
 void sum(int a, int b, int &result){
     result = a + b;
+    std::cout << "thread: " << std::this_thread::get_id() << ", " << a << " + " << b << " = " << result << std::endl;
 }
 
 int main(){
@@ -16,7 +17,7 @@ int main(){
 
     for(int i = 0; i != 5; ++i) {
         std::jthread thread(sum, a[i], b[i], std::ref(result[i]));
-    //  std::jthread thread(sum, a[i], b[i],result[i]);
+        //std::jthread thread(sum, a[i], b[i],result[i]);
     }
     for(auto el: result) {
         std::cout << el << " ";
